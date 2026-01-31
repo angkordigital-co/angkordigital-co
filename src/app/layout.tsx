@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import NavigationWrapper from "@/components/NavigationWrapper";
+import SkipLink from "@/components/SkipLink";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-display",
@@ -21,18 +23,131 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://angkordigital.co";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#0a0f1a",
+};
+
 export const metadata: Metadata = {
-  title: "Angkor Digital | Premium Digital Agency Cambodia",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Angkor Digital | Premium Digital Agency Cambodia",
+    template: "%s | Angkor Digital",
+  },
   description:
-    "Premium B2B digital agency delivering end-to-end solutions for ambitious brands. Web development, mobile apps, branding, UX/UI design, digital marketing, and AI automation.",
+    "Premium B2B digital agency delivering end-to-end solutions for ambitious brands. Web development, mobile apps, branding, UX/UI design, digital marketing, and AI automation. Based in Phnom Penh, serving clients worldwide.",
   keywords: [
     "digital agency Cambodia",
     "web development Phnom Penh",
-    "mobile app development",
-    "branding agency",
+    "mobile app development Cambodia",
+    "branding agency Siem Reap",
     "UX UI design",
-    "digital marketing",
+    "digital marketing Cambodia",
     "AI automation",
+    "software development Cambodia",
+    "website design Phnom Penh",
+    "e-commerce Cambodia",
+  ],
+  authors: [{ name: "Angkor Digital", url: siteUrl }],
+  creator: "Angkor Digital",
+  publisher: "Angkor Digital Co., Ltd.",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    alternateLocale: "km_KH",
+    url: siteUrl,
+    siteName: "Angkor Digital",
+    title: "Angkor Digital | Premium Digital Agency Cambodia",
+    description:
+      "Premium B2B digital agency delivering end-to-end solutions for ambitious brands. Web development, mobile apps, branding, UX/UI design, digital marketing, and AI automation.",
+    images: [
+      {
+        url: "/og-image.svg",
+        width: 1200,
+        height: 630,
+        alt: "Angkor Digital - Premium Digital Agency Cambodia",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Angkor Digital | Premium Digital Agency Cambodia",
+    description:
+      "Premium B2B digital agency delivering end-to-end solutions for ambitious brands.",
+    images: ["/og-image.svg"],
+    creator: "@angkordigital",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: siteUrl,
+    languages: {
+      "en-US": `${siteUrl}/en`,
+      "km-KH": `${siteUrl}/km`,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.svg", type: "image/svg+xml" }],
+  },
+  manifest: "/site.webmanifest",
+};
+
+// JSON-LD structured data for the organization
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Angkor Digital",
+  alternateName: "Angkor Digital Co., Ltd.",
+  url: siteUrl,
+  logo: `${siteUrl}/logo.svg`,
+  description:
+    "Premium B2B digital agency delivering end-to-end solutions for ambitious brands.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Phnom Penh",
+    addressCountry: "KH",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    email: "hello@angkordigital.co",
+    availableLanguage: ["English", "Khmer"],
+  },
+  sameAs: [
+    "https://www.linkedin.com/company/angkordigital",
+    "https://twitter.com/angkordigital",
+    "https://www.facebook.com/angkordigital",
+  ],
+  foundingDate: "2024",
+  areaServed: ["Cambodia", "Southeast Asia", "Worldwide"],
+  serviceType: [
+    "Web Development",
+    "Mobile App Development",
+    "Brand Identity Design",
+    "UX/UI Design",
+    "Digital Marketing",
+    "AI Automation",
   ],
 };
 
@@ -42,13 +157,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="km">
+    <html lang="km" suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body
         className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
       >
+        <GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ""} />
         <LanguageProvider>
+          <SkipLink />
           <NavigationWrapper />
-          {children}
+          <main id="main-content" tabIndex={-1} className="focus:outline-none">
+            {children}
+          </main>
         </LanguageProvider>
       </body>
     </html>

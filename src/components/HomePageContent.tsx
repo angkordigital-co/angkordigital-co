@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function HomePageContent() {
@@ -94,14 +95,14 @@ export default function HomePageContent() {
 
                     {/* Main hero image */}
                     <div className="relative rounded-3xl overflow-hidden bg-slate-200 aspect-[4/5]">
-                      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-300">
-                        <div className="text-center text-slate-500">
-                          <svg className="w-12 h-12 mx-auto mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                          </svg>
-                          <p className="text-xs">{t("Team Photo", "រូបថតក្រុម")}</p>
-                        </div>
-                      </div>
+                      <Image
+                        src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=1000&fit=crop&crop=faces"
+                        alt={t("Creative team collaborating on digital projects", "ក្រុមច្នៃប្រឌិតសហការលើគម្រោងឌីជីថល")}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 1024px) 100vw, 384px"
+                        priority
+                      />
                     </div>
 
                     {/* Circular rotating badge */}
@@ -173,14 +174,13 @@ export default function HomePageContent() {
 
                   {/* Secondary image */}
                   <div className="relative rounded-2xl overflow-hidden bg-slate-200 aspect-[4/3] z-10">
-                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-300">
-                      <div className="text-center text-slate-500">
-                        <svg className="w-10 h-10 mx-auto mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        <p className="text-xs">{t("Office Photo", "រូបថតការិយាល័យ")}</p>
-                      </div>
-                    </div>
+                    <Image
+                      src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=450&fit=crop"
+                      alt={t("Modern office workspace", "កន្លែងធ្វើការការិយាល័យទំនើប")}
+                      fill
+                      className="object-cover"
+                      sizes="256px"
+                    />
                   </div>
                 </div>
               </div>
@@ -236,14 +236,13 @@ export default function HomePageContent() {
             {/* Right Image */}
             <div className="relative">
               <div className="rounded-3xl overflow-hidden bg-slate-200 aspect-[4/3]">
-                <div className="absolute inset-0 flex items-center justify-center text-slate-400">
-                  <div className="text-center">
-                    <svg className="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                    <p className="text-sm">{t("Team Image", "រូបភាពក្រុម")}</p>
-                  </div>
-                </div>
+                <Image
+                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=600&fit=crop"
+                  alt={t("Team collaboration meeting", "កិច្ចប្រជុំសហការក្រុម")}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
               </div>
             </div>
           </div>
@@ -283,14 +282,13 @@ export default function HomePageContent() {
             {/* Left Image */}
             <div className="relative order-2 lg:order-1">
               <div className="rounded-3xl overflow-hidden bg-navy-800 aspect-square">
-                <div className="absolute inset-0 flex items-center justify-center text-slate-500">
-                  <div className="text-center">
-                    <svg className="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                    <p className="text-sm">{t("Solution Image", "រូបភាពដំណោះស្រាយ")}</p>
-                  </div>
-                </div>
+                <Image
+                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=800&fit=crop"
+                  alt={t("Data analytics dashboard visualization", "ការបង្ហាញផ្ទាំងវិភាគទិន្នន័យ")}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
               </div>
             </div>
 
@@ -482,7 +480,8 @@ export default function HomePageContent() {
                   "Talent.com's brand identity using their core values of optimism, transparency and approachability.",
                   "អត្តសញ្ញាណម៉ាកយីហោរបស់ Talent.com ដោយប្រើតម្លៃស្នូលរបស់ពួកគេនៃការសុទិដ្ឋិនិយម តម្លាភាព និងភាពងាយស្រួលទាក់ទង។"
                 ),
-                image: t("Project 1", "គម្រោង ១"),
+                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop",
+                imageAlt: t("Brand design mockup", "គំរូរចនាម៉ាកយីហោ"),
               },
               {
                 title: t(
@@ -493,19 +492,19 @@ export default function HomePageContent() {
                   "Finny platform for generation Z, nominated at the Webby Awards for innovative design approach.",
                   "វេទិកា Finny សម្រាប់ជំនាន់ Z ត្រូវបានតែងតាំងនៅពានរង្វាន់ Webby សម្រាប់វិធីសាស្រ្តរចនាច្នៃប្រឌិត។"
                 ),
-                image: t("Project 2", "គម្រោង ២"),
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop",
+                imageAlt: t("Website design on laptop", "រចនាគេហទំព័រនៅលើកុំព្យូទ័រយួរដៃ"),
               },
-            ].map((project, index) => (
+            ].map((project) => (
               <div key={project.title} className="group">
                 <div className="rounded-2xl overflow-hidden bg-navy-800 aspect-[4/3] mb-6 relative">
-                  <div className="absolute inset-0 flex items-center justify-center text-slate-500">
-                    <div className="text-center">
-                      <svg className="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                      </svg>
-                      <p className="text-sm">{project.image}</p>
-                    </div>
-                  </div>
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
                 </div>
                 <h3 className="text-xl font-semibold text-slate-50 mb-2 font-[family-name:var(--font-display)] group-hover:text-solar-500 transition-colors">
                   {project.title}
@@ -551,6 +550,7 @@ export default function HomePageContent() {
                 name: "Brooklyn Simmons",
                 role: t("Marketing Specialist", "អ្នកជំនាញទីផ្សារ"),
                 rating: 5,
+                avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop&crop=faces",
               },
               {
                 quote: t(
@@ -560,8 +560,9 @@ export default function HomePageContent() {
                 name: "Jenny Wilson",
                 role: t("Design Manager", "អ្នកគ្រប់គ្រងការរចនា"),
                 rating: 5,
+                avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=96&h=96&fit=crop&crop=faces",
               },
-            ].map((testimonial, index) => (
+            ].map((testimonial) => (
               <div
                 key={testimonial.name}
                 className="relative p-8 bg-white rounded-2xl border border-slate-200"
@@ -581,7 +582,15 @@ export default function HomePageContent() {
 
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-slate-200" />
+                    <div className="w-12 h-12 rounded-full overflow-hidden relative">
+                      <Image
+                        src={testimonial.avatar}
+                        alt={testimonial.name}
+                        fill
+                        className="object-cover"
+                        sizes="48px"
+                      />
+                    </div>
                     <div>
                       <div className="font-semibold text-navy-950">
                         {testimonial.name}
@@ -630,7 +639,8 @@ export default function HomePageContent() {
                   "A small business is only as good as its tools and it is totally true.",
                   "អាជីវកម្មតូចមួយល្អតែប៉ុណ្ណឹងអាស្រ័យលើឧបករណ៍របស់វា ហើយវាពិតជាពិត។"
                 ),
-                image: t("Blog 1", "ប្លក់ ១"),
+                image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=450&fit=crop",
+                imageAlt: t("Business tools and technology", "ឧបករណ៍អាជីវកម្ម និងបច្ចេកវិទ្យា"),
               },
               {
                 date: "Jun 14, 2024",
@@ -638,19 +648,19 @@ export default function HomePageContent() {
                   "Collaboration with team members that will help grow your business.",
                   "កិច្ចសហការជាមួយសមាជិកក្រុមដែលនឹងជួយពង្រីកអាជីវកម្មរបស់អ្នក។"
                 ),
-                image: t("Blog 2", "ប្លក់ ២"),
+                image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=450&fit=crop",
+                imageAlt: t("Team collaboration", "កិច្ចសហការក្រុម"),
               },
-            ].map((post, index) => (
+            ].map((post) => (
               <div key={post.title} className="group">
                 <div className="rounded-2xl overflow-hidden bg-navy-800 aspect-video mb-6 relative">
-                  <div className="absolute inset-0 flex items-center justify-center text-slate-500">
-                    <div className="text-center">
-                      <svg className="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                      </svg>
-                      <p className="text-sm">{post.image}</p>
-                    </div>
-                  </div>
+                  <Image
+                    src={post.image}
+                    alt={post.imageAlt}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
                 </div>
                 <p className="text-sm text-slate-500 mb-3">{post.date}</p>
                 <h3 className="text-xl font-semibold text-slate-50 mb-4 font-[family-name:var(--font-display)] group-hover:text-solar-500 transition-colors">

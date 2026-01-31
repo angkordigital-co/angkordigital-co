@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { navigationItems } from "@/data/services";
 
 interface NavigationProps {
@@ -11,7 +11,7 @@ interface NavigationProps {
 // UK Flag SVG
 function UKFlag({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+    <svg className={className} viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
       <clipPath id="uk">
         <rect width="60" height="30" />
       </clipPath>
@@ -29,7 +29,7 @@ function UKFlag({ className }: { className?: string }) {
 // Cambodia Flag SVG
 function CambodiaFlag({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 75 50" xmlns="http://www.w3.org/2000/svg">
+    <svg className={className} viewBox="0 0 75 50" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
       <rect width="75" height="50" fill="#032EA1" />
       <rect width="75" height="25" y="12.5" fill="#E00025" />
       <g fill="#fff">
@@ -49,6 +49,8 @@ export default function Navigation({
 }: NavigationProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const servicesButtonRef = useRef<HTMLButtonElement>(null);
 
   const handleLocaleToggle = (newLocale: "en" | "km") => {
     if (onLocaleChange) {
@@ -56,9 +58,39 @@ export default function Navigation({
     }
   };
 
+  // Handle keyboard navigation for dropdown
+  const handleKeyDown = useCallback(
+    (event: React.KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsServicesOpen(false);
+        servicesButtonRef.current?.focus();
+      } else if (event.key === "ArrowDown" && isServicesOpen) {
+        event.preventDefault();
+        const firstItem = dropdownRef.current?.querySelector("a");
+        firstItem?.focus();
+      }
+    },
+    [isServicesOpen]
+  );
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsServicesOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-navy-950/80 backdrop-blur-lg border-b border-navy-800/50">
-      <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-navy-950/80 backdrop-blur-lg border-b border-navy-800/50" role="banner">
+      <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label={locale === "km" ? "ម៉ឺនុយចម្បង" : "Main navigation"}>
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
           <a href="/" className="flex items-center gap-2">
@@ -77,11 +109,15 @@ export default function Navigation({
             </a>
 
             {/* Services Dropdown */}
-            <div className="relative">
+            <div className="relative" ref={dropdownRef} onKeyDown={handleKeyDown}>
               <button
+                ref={servicesButtonRef}
                 onMouseEnter={() => setIsServicesOpen(true)}
                 onMouseLeave={() => setIsServicesOpen(false)}
                 onClick={() => setIsServicesOpen(!isServicesOpen)}
+                aria-expanded={isServicesOpen}
+                aria-haspopup="menu"
+                aria-controls="services-menu"
                 className="flex items-center gap-1 text-sm font-medium text-slate-300 hover:text-slate-50 transition-colors duration-150"
               >
                 {locale === "km" ? "សេវាកម្ម" : "Services"}
@@ -90,6 +126,7 @@ export default function Navigation({
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
+                  aria-hidden="true"
                 >
                   <path
                     strokeLinecap="round"
@@ -102,6 +139,9 @@ export default function Navigation({
 
               {/* Dropdown Menu */}
               <div
+                id="services-menu"
+                role="menu"
+                aria-label={locale === "km" ? "សេវាកម្ម" : "Services"}
                 onMouseEnter={() => setIsServicesOpen(true)}
                 onMouseLeave={() => setIsServicesOpen(false)}
                 className={`absolute top-full left-0 mt-2 w-72 rounded-xl glass shadow-xl transition-all duration-300 ${
@@ -115,8 +155,9 @@ export default function Navigation({
                     <a
                       key={item.id}
                       href={item.href}
+                      role="menuitem"
                       onClick={() => setIsServicesOpen(false)}
-                      className="block px-4 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-navy-700/50 hover:text-solar-500 transition-colors duration-150"
+                      className="block px-4 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-navy-700/50 hover:text-solar-500 focus:bg-navy-700/50 focus:text-solar-500 focus:outline-none transition-colors duration-150"
                     >
                       {locale === "km" ? item.name.km : item.name.en}
                     </a>
