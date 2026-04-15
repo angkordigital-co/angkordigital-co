@@ -772,13 +772,13 @@ export default function HomePageContent() {
             {/* Copyright */}
             <div className="mt-12 pt-8 border-t border-navy-800 flex flex-col sm:flex-row items-center justify-between gap-4">
               <p className="text-sm text-slate-500">
-                © 2025 Angkor Digital. {t("All rights reserved.", "រក្សាសិទ្ធិគ្រប់យ៉ាង។")}
+                © {new Date().getFullYear()} Angkor Digital. {t("All rights reserved.", "រក្សាសិទ្ធិគ្រប់យ៉ាង។")}
               </p>
               <div className="flex gap-6">
-                <a href="#" className="text-sm text-slate-500 hover:text-slate-300 transition-colors">
+                <a href="/terms" className="text-sm text-slate-500 hover:text-slate-300 transition-colors">
                   {t("Terms of Conditions", "ល័ក្ខខ័ណ្ឌ")}
                 </a>
-                <a href="#" className="text-sm text-slate-500 hover:text-slate-300 transition-colors">
+                <a href="/privacy" className="text-sm text-slate-500 hover:text-slate-300 transition-colors">
                   {t("Privacy Policy", "គោលការណ៍ឯកជនភាព")}
                 </a>
               </div>
