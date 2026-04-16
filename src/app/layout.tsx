@@ -100,8 +100,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteUrl,
     languages: {
-      "en-US": `${siteUrl}/en`,
-      "km-KH": `${siteUrl}/km`,
+      "en": siteUrl,
+      "km": siteUrl,
+      "x-default": siteUrl,
     },
   },
   icons: {
@@ -157,7 +158,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="km" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
