@@ -678,9 +678,10 @@ export const serviceCategories: ServiceCategory[] = [
   },
 ];
 
-// Navigation menu items
+// Navigation menu items — link directly to dedicated /services/[slug] pages
+// so AI crawlers can follow them to deep content rather than homepage anchors.
 export const navigationItems = serviceCategories.map((category) => ({
   id: category.id,
   name: category.name,
-  href: `#${category.id}`,
+  href: `/services/${category.id}`,
 }));

@@ -167,14 +167,14 @@ export default function Navigation({
             </div>
 
             <a
-              href="#about"
+              href="/about"
               className="text-sm font-medium text-slate-300 hover:text-slate-50 transition-colors duration-150"
             >
               {locale === "km" ? "អំពីយើង" : "About"}
             </a>
 
             <a
-              href="#contact"
+              href="/contact"
               className="text-sm font-medium text-slate-300 hover:text-slate-50 transition-colors duration-150"
             >
               {locale === "km" ? "ទំនាក់ទំនង" : "Contact"}
@@ -210,7 +210,7 @@ export default function Navigation({
 
             {/* CTA Button */}
             <a
-              href="#contact"
+              href="/contact"
               className="px-4 py-2 text-sm font-semibold text-navy-950 bg-solar-500 rounded-full hover:bg-solar-400 hover:shadow-glow transition-all duration-150"
             >
               {locale === "km" ? "ចាប់ផ្តើម" : "Get Started"}
@@ -336,14 +336,14 @@ export default function Navigation({
             </div>
 
             <a
-              href="#about"
+              href="/about"
               className="px-4 py-2 text-sm font-medium text-slate-300 hover:bg-navy-800 rounded-lg"
             >
               {locale === "km" ? "អំពីយើង" : "About"}
             </a>
 
             <a
-              href="#contact"
+              href="/contact"
               className="px-4 py-2 text-sm font-medium text-slate-300 hover:bg-navy-800 rounded-lg"
             >
               {locale === "km" ? "ទំនាក់ទំនង" : "Contact"}
@@ -351,7 +351,7 @@ export default function Navigation({
 
             <div className="px-4 pt-2">
               <a
-                href="#contact"
+                href="/contact"
                 className="block w-full px-4 py-2 text-sm font-semibold text-center text-navy-950 bg-solar-500 rounded-full hover:bg-solar-400"
               >
                 {locale === "km" ? "ចាប់ផ្តើម" : "Get Started"}
