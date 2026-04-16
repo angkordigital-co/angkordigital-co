@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 
 export default function Error({
   error,
@@ -92,7 +93,7 @@ export default function Error({
             Try Again
           </button>
 
-          <a
+          <Link
             href="/"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-navy-700 hover:border-solar-500/50 text-slate-200 font-semibold rounded-lg transition-all duration-300 hover:bg-navy-800/50"
           >
@@ -110,7 +111,7 @@ export default function Error({
               />
             </svg>
             Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     </main>

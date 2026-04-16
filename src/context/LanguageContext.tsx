@@ -34,11 +34,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
   const [isHydrated, setIsHydrated] = useState(false);
 
-  // Hydrate from localStorage on mount
+  // Hydrate from localStorage on mount. setState-in-effect is
+  // intentional here — we synchronise the client-only localStorage
+  // state into React after SSR has emitted the English default.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    setLocaleState(getInitialLocale());
+    const next = getInitialLocale();
+    setLocaleState(next);
     setIsHydrated(true);
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   // Persist locale changes to localStorage
   const setLocale = (newLocale: Locale) => {
@@ -56,7 +61,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // SSR emits English content, which AI crawlers and non-JS user agents see.
   if (!isHydrated) {
     return (
-      <LanguageContext.Provider value={{ locale: "en", setLocale, t: (en, _km) => en }}>
+      <LanguageContext.Provider value={{ locale: "en", setLocale, t: (en) => en }}>
         {children}
       </LanguageContext.Provider>
     );

@@ -146,6 +146,10 @@ export default function GlobalError({
                 Try Again
               </button>
 
+              {/* Plain <a> is intentional here — global-error.tsx replaces the entire
+                  <html> tree when root-level rendering crashes. next/link depends on
+                  app router state which may be broken in that scenario. */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a
                 href="/"
                 style={{

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef } from "react";
+import Link from "next/link";
 import { navigationItems } from "@/data/services";
 
 interface NavigationProps {
@@ -93,20 +94,20 @@ export default function Navigation({
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label={locale === "km" ? "ម៉ឺនុយចម្បង" : "Main navigation"}>
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <span className="text-2xl font-bold tracking-tight text-slate-50 font-[family-name:var(--font-display)]">
               Angkor Digital
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex md:items-center md:gap-8">
-            <a
+            <Link
               href="/"
               className="text-sm font-medium text-slate-300 hover:text-slate-50 transition-colors duration-150"
             >
               {locale === "km" ? "ទំព័រដើម" : "Home"}
-            </a>
+            </Link>
 
             {/* Services Dropdown */}
             <div className="relative" ref={dropdownRef} onKeyDown={handleKeyDown}>
@@ -284,12 +285,12 @@ export default function Navigation({
           }`}
         >
           <div className="flex flex-col gap-2 pt-4">
-            <a
+            <Link
               href="/"
               className="px-4 py-2 text-sm font-medium text-slate-300 hover:bg-navy-800 rounded-lg"
             >
               {locale === "km" ? "ទំព័រដើម" : "Home"}
-            </a>
+            </Link>
 
             {/* Mobile Services Accordion */}
             <div>
