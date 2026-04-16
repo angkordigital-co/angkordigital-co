@@ -71,10 +71,11 @@ export const metadata: Metadata = {
       "Premium B2B digital agency delivering end-to-end solutions for ambitious brands. Web development, mobile apps, branding, UX/UI design, digital marketing, and AI automation.",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Angkor Digital - Premium Digital Agency Cambodia",
+        type: "image/png",
       },
     ],
   },
@@ -83,7 +84,7 @@ export const metadata: Metadata = {
     title: "Angkor Digital | Premium Digital Agency Cambodia",
     description:
       "Premium B2B digital agency delivering end-to-end solutions for ambitious brands.",
-    images: ["/og-image.svg"],
+    images: ["/og-image.png"],
     creator: "@angkordigital",
   },
   robots: {
