@@ -1,10 +1,15 @@
 # Angkor Digital
 
-> Premium B2B digital agency based in Siem Reap, Cambodia. Web development, mobile apps, branding, UX/UI design, digital marketing, and AI automation for Southeast Asian businesses and global clients. Bilingual Khmer / English team.
+> Generative Engine Optimization (GEO) agency based in Siem Reap, Cambodia. Free automated GEO audits, a 97 USD comprehensive report, and full implementation retainers so ChatGPT, Claude, Perplexity, Gemini, and Bing Copilot can discover and cite client brands. Also delivers full-service web, mobile, brand, UX, and digital marketing work. Bilingual Khmer / English team.
+
+## GEO Audit (primary offering)
+- [Free GEO Audit](https://www.angkordigital.co/geo-audit): 2-3 minute automated audit of any public URL. Six-dimension 0-100 score emailed within 3 minutes. No signup, no credit card.
+- [GEO Audit & Implementation services](https://www.angkordigital.co/services/geo-audit-and-implementation): Comprehensive Report (97 USD), Foundation retainer (structural uplift), Content retainer (FAQ, team, case studies, thought leadership).
+- [Our own GEO uplift case study](https://www.angkordigital.co/work/angkor-digital-geo-uplift): How we lifted angkordigital.co from 27 to 48 on its own GEO score in two sessions — the methodology we apply to client sites.
 
 ## About
 - [About Angkor Digital](https://www.angkordigital.co/about): Company mission, founding story, AI-first methodology, values
-- [Services Overview](https://www.angkordigital.co/services): Full catalogue of nine service areas with deliverables per service
+- [Services Overview](https://www.angkordigital.co/services): Full catalogue of ten service areas with deliverables per service
 
 ## Services
 - [Web Development](https://www.angkordigital.co/services/web-development): Custom website design, e-commerce solutions, web application development, landing pages and microsites

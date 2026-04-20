@@ -3,6 +3,8 @@ import { execSync } from "node:child_process";
 import { statSync } from "node:fs";
 import path from "node:path";
 import { blogPosts } from "@/data/blog";
+import { caseStudies } from "@/data/case-studies";
+import { serviceCategories as allServiceCategories } from "@/data/services";
 
 // Return the most recent content-change time for a path, preferring the
 // git committer date so builds from the same source produce identical
@@ -63,6 +65,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${baseUrl}/geo-audit`,
+      lastModified: lastModifiedFor("src/app/geo-audit/page.tsx"),
+      changeFrequency: "weekly" as const,
+      priority: 1,
+    },
+    {
+      url: `${baseUrl}/work`,
+      lastModified: lastModifiedFor("src/data/case-studies.ts"),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/privacy`,
       lastModified: lastModifiedFor("src/app/privacy/page.tsx"),
       changeFrequency: "yearly" as const,
@@ -84,23 +98,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const servicesLastMod =
     servicesTemplateMtime > servicesDataMtime ? servicesTemplateMtime : servicesDataMtime;
 
-  const serviceCategories = [
-    "web-development",
-    "mobile-development",
-    "brand-identity",
-    "ux-ui-design",
-    "social-media-marketing",
-    "digital-marketing",
-    "ai-automation",
-    "content-creative",
-    "consulting-strategy",
-  ];
-
-  const servicePages = serviceCategories.map((category) => ({
-    url: `${baseUrl}/services/${category}`,
+  const servicePages = allServiceCategories.map((category) => ({
+    url: `${baseUrl}/services/${category.id}`,
     lastModified: servicesLastMod,
     changeFrequency: "monthly" as const,
-    priority: 0.7,
+    priority: category.id === "geo-audit-and-implementation" ? 0.9 : 0.7,
+  }));
+
+  // Case studies — lastmod from each case study's updatedAt field
+  const casePages = caseStudies.map((study) => ({
+    url: `${baseUrl}/work/${study.slug}`,
+    lastModified: new Date(study.updatedAt),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
   }));
 
   // Blog posts — lastmod from each post's date field (authoritative)
@@ -113,5 +123,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...mainPages, ...servicePages, ...blogPages];
+  return [...mainPages, ...servicePages, ...blogPages, ...casePages];
 }

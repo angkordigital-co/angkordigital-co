@@ -1,3 +1,8 @@
+export interface FAQ {
+  question: string;
+  answer: string;
+}
+
 export interface Service {
   id: string;
   name: {
@@ -7,6 +12,8 @@ export interface Service {
   description: string;
   deliverables: string[];
   targetAudience: string;
+  faqs?: FAQ[];
+  priceLabel?: string;
 }
 
 export interface ServiceCategory {
@@ -19,6 +26,206 @@ export interface ServiceCategory {
 }
 
 export const serviceCategories: ServiceCategory[] = [
+  {
+    id: "geo-audit-and-implementation",
+    name: {
+      en: "GEO Audit & Implementation",
+      km: "ការពិនិត្យ និងអនុវត្ត GEO",
+    },
+    services: [
+      {
+        id: "free-audit",
+        name: {
+          en: "Free GEO Audit",
+          km: "ការពិនិត្យ GEO ឥតគិតថ្លៃ",
+        },
+        description:
+          "A 2-3 minute automated audit that measures how visible your website is to AI systems like ChatGPT, Claude, Perplexity, and Gemini. Delivered by email with a 0-100 GEO score across six dimensions and a ranked list of quick wins.",
+        deliverables: [
+          "Overall GEO score (0-100) with rating band",
+          "Six-dimension breakdown: AI Citability, Brand Authority, Content E-E-A-T, Technical GEO, Schema, Platform Optimization",
+          "Executive summary and top findings",
+          "Quick wins ranked by projected score impact",
+          "AI platform readiness across ChatGPT, Claude, Perplexity, Gemini, Bing Copilot",
+        ],
+        targetAudience:
+          "Business owners and marketing leaders curious about their AI visibility. No credit card required.",
+        priceLabel: "Free",
+        faqs: [
+          {
+            question: "What is a GEO audit?",
+            answer:
+              "Generative Engine Optimization (GEO) audits measure how well a website is discovered, understood, and cited by AI systems like ChatGPT, Claude, Perplexity, and Gemini. Traditional SEO optimises for search engine rankings; GEO optimises for AI citation and recommendation. Sites scoring high on GEO see 30-115% more visibility in AI-generated responses (Georgia Tech / Princeton / IIT Delhi 2024 study).",
+          },
+          {
+            question: "How long does the audit take?",
+            answer:
+              "2-3 minutes. You submit the form, we crawl your homepage, robots.txt, llms.txt, sitemap, and a representative content page, then pass the signals through Claude Sonnet 4 for scoring. The report arrives in your inbox within three minutes.",
+          },
+          {
+            question: "Do I need to pay or sign up?",
+            answer:
+              "No. The baseline audit is completely free. No credit card, no signup, just a name, URL, and email. You will also receive a follow-up email with personalised quick wins you can implement yourself.",
+          },
+          {
+            question: "Does it audit the whole site or just the homepage?",
+            answer:
+              "The free audit samples five URLs: your homepage, robots.txt, llms.txt, sitemap.xml, and one representative content page. For deeper analysis across up to 50 pages, our Comprehensive GEO Report ($97) is the next step.",
+          },
+          {
+            question: "Can I audit a competitor's website?",
+            answer:
+              "Yes. GEO audits run on any public URL. No authentication is required on the target site. Benchmarking against competitors is one of the most popular uses of the free audit.",
+          },
+          {
+            question: "What happens to my email address?",
+            answer:
+              "We use it to send your report and one follow-up email with recommended next steps. We do not sell email addresses and we honour unsubscribe requests immediately.",
+          },
+        ],
+      },
+      {
+        id: "comprehensive-report",
+        name: {
+          en: "Comprehensive GEO Report",
+          km: "របាយការណ៍ GEO ពេញលេញ",
+        },
+        description:
+          "A 30-page PDF deep-dive that audits up to 50 pages, validates schema against Google Rich Results, benchmarks brand visibility across five AI platforms, and delivers a 30-day prioritised action plan with before/after projections.",
+        deliverables: [
+          "Full 50-page site crawl with per-page scoring",
+          "Per-page issue list (critical / high / medium / low severity)",
+          "Schema validation against Google Rich Results + schema.org validator",
+          "Brand benchmark across ChatGPT, Perplexity, Claude, Gemini, Bing Copilot with live query tests",
+          "30-page PDF report with executive summary, category deep-dives, and 30-day action plan",
+          "Projected score lift if quick wins are shipped",
+          "60-minute consultation call to walk through findings",
+        ],
+        targetAudience:
+          "Marketing leaders and agency owners who need a defensible GEO plan ready to hand to a development team or agency.",
+        priceLabel: "$97 USD",
+        faqs: [
+          {
+            question: "How is this different from the free audit?",
+            answer:
+              "The free audit samples five URLs and a single Claude scoring pass. The comprehensive report crawls up to 50 pages, runs live brand-visibility queries against ChatGPT, Perplexity, Claude, Gemini, and Bing Copilot, validates your schema against Google Rich Results, and packages everything into a 30-page PDF with a 30-day action plan. It also includes a 60-minute consultation call.",
+          },
+          {
+            question: "How long does delivery take?",
+            answer:
+              "Within three business days of payment. You will receive the PDF by email plus a calendar link to book the 60-minute consultation.",
+          },
+          {
+            question: "What payment methods do you accept?",
+            answer:
+              "Credit card (via Stripe) or bank transfer for Cambodian clients. Invoice available on request for organisations.",
+          },
+          {
+            question: "Is it worth the money if we are too small to implement?",
+            answer:
+              "Only if you plan to act on it. For very small sites with <5 pages the free audit is usually sufficient. The comprehensive report pays back for sites with 20+ pages, multiple services, or meaningful search traffic to lose.",
+          },
+          {
+            question: "Do you re-audit after I implement the fixes?",
+            answer:
+              "Yes. Every comprehensive report includes one complimentary re-audit 30-60 days after delivery to measure lift. Additional re-audits are $47.",
+          },
+          {
+            question: "Can you implement the recommendations for me?",
+            answer:
+              "Yes — that is our GEO Implementation service (Foundation and Content tiers). The comprehensive report fully briefs our implementation team so there is no discovery cost on the retainer.",
+          },
+        ],
+      },
+      {
+        id: "foundation",
+        name: {
+          en: "GEO Implementation: Foundation",
+          km: "ការអនុវត្ត GEO: មូលដ្ឋាន",
+        },
+        description:
+          "Structural uplift that takes a site from baseline to a 'GEO-ready' score (typically +20-30 points in 2-4 weeks). Fixes SSR rendering, schema, llms.txt, sitemap signals, AI crawler access, and canonical URLs. The same work we did on our own site (27 → 48 and climbing).",
+        deliverables: [
+          "Full Phase 1A structural uplift: SSR content, llms.txt, AI crawler allow directives",
+          "Full JSON-LD @graph with Organization, LocalBusiness, WebSite, BreadcrumbList, Service schemas",
+          "Per-page lastmod via git commit time, per-page canonical, hreflang alternates",
+          "1200x630 PNG OG image generation and metadata",
+          "Full Phase 1B data layer: NAP consistency, stats reconciliation, LocalBusiness with geo-coordinates and opening hours",
+          "Service + OfferCatalog schema on every service page",
+          "BlogPosting schema with Person (author) on every blog post",
+          "Re-audit at completion confirming the score lift",
+        ],
+        targetAudience:
+          "Businesses with an existing site scoring below 50/100 who need the structural foundations fixed before investing in content.",
+        priceLabel: "Retainer · priced on enquiry",
+        faqs: [
+          {
+            question: "How long does Foundation take?",
+            answer:
+              "Typical delivery is 2-4 weeks depending on site complexity and technology stack. We work in atomic, revertable commits so your team can review progressively rather than waiting for a big-bang handoff.",
+          },
+          {
+            question: "Do you work on WordPress or only Next.js?",
+            answer:
+              "We specialise in Next.js, React, Astro, and static sites. For WordPress we partner with a specialist and project-manage the delivery. Happy to scope a WordPress engagement on request.",
+          },
+          {
+            question: "What score lift should we expect?",
+            answer:
+              "Our own site moved from 27 to 48 in two sessions — a +21 point composite lift — almost entirely from Technical GEO and Schema work. Most Foundation retainers deliver +15-25 composite points on the exit re-audit. Lift depends on your starting point and how much placeholder / non-SSR content existed.",
+          },
+          {
+            question: "Do you guarantee AI citations?",
+            answer:
+              "No one credibly can. AI citation depends on brand authority, third-party signals, and the model's own training data — factors outside any on-site fix. Foundation makes you technically eligible to be cited, which is the necessary-but-not-sufficient condition.",
+          },
+        ],
+      },
+      {
+        id: "content",
+        name: {
+          en: "GEO Implementation: Content",
+          km: "ការអនុវត្ត GEO: មាតិកា",
+        },
+        description:
+          "Deep content programme that lifts a Foundation-ready site to a 'Good' or 'Excellent' GEO rating (typically 60-75+). Produces FAQ content, team and author pages, case studies, thought-leadership articles, and llms-full.txt — all with GEO-optimised structure.",
+        deliverables: [
+          "45-70 FAQ question/answer blocks across service pages with FAQPage schema",
+          "/team page with Person schema for every team member and author attribution across the blog",
+          "3-6 published case studies at /work/[slug] with Article + Person schema",
+          "Expanded llms.txt + new llms-full.txt for AI discovery",
+          "12+ thought-leadership blog posts tuned for AI citation (stats blocks, Q&A structure, stepped HowTo content)",
+          "Knowledge hub and glossary pages for topical authority",
+          "Monthly re-audit for 90 days tracking score trajectory",
+        ],
+        targetAudience:
+          "Brands that have completed Foundation (or shipped it themselves) and want to move from 'AI-visible' to 'AI-preferred' in their category.",
+        priceLabel: "Retainer · priced on enquiry",
+        faqs: [
+          {
+            question: "How long does Content take?",
+            answer:
+              "Content runs as a 60-120 day programme depending on scope. The first 30 days focus on FAQ and team pages (highest-yield). Case studies and thought-leadership run across months 2-4.",
+          },
+          {
+            question: "Do you write the content or do we?",
+            answer:
+              "Both models are available. Our writers draft everything in bilingual English/Khmer with AI-citability structure built in, or we train your team and review. Either way, all content ships with FAQ / Article / Person schema correctly wired.",
+          },
+          {
+            question: "Can I see samples?",
+            answer:
+              "Yes — our own site is the working sample. See /work/angkor-digital-geo-uplift for the full case study of how we lifted our own GEO score, and /reports for the underlying audit data.",
+          },
+          {
+            question: "What if our brand has zero presence (LinkedIn shell, no YouTube)?",
+            answer:
+              "Platform activation is optional add-on scope on the Content retainer. We help you activate LinkedIn, launch a YouTube channel, and build a Reddit/press cadence where appropriate. AI models need corroborating third-party sources; we help you create them.",
+          },
+        ],
+      },
+    ],
+  },
   {
     id: "web-development",
     name: {

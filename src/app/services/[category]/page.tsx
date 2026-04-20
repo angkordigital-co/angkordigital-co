@@ -68,12 +68,33 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
     },
   };
 
+  const allFaqs = category.services.flatMap((s) => s.faqs ?? []);
+  const faqSchema =
+    allFaqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": `${siteUrl}/services/${category.id}#faq`,
+          mainEntity: allFaqs.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        }
+      : null;
+
   return (
     <div className="min-h-screen bg-navy-950">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       {/* Breadcrumb */}
       <div className="pt-28 px-6">
         <div className="max-w-7xl mx-auto">
@@ -110,9 +131,16 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
                 className="p-8 rounded-2xl bg-navy-900/50 border border-navy-800 hover:border-navy-700 transition-all"
               >
                 {/* Service Header */}
-                <h2 className="font-display text-2xl font-bold text-slate-50 mb-4">
-                  {service.name.en}
-                </h2>
+                <div className="flex items-start justify-between gap-4 mb-4">
+                  <h2 className="font-display text-2xl font-bold text-slate-50">
+                    {service.name.en}
+                  </h2>
+                  {service.priceLabel && (
+                    <span className="inline-flex shrink-0 items-center px-3 py-1 text-xs font-semibold text-solar-500 bg-solar-500/10 border border-solar-500/30 rounded-full">
+                      {service.priceLabel}
+                    </span>
+                  )}
+                </div>
 
                 {/* Description */}
                 <p className="text-slate-400 mb-6 leading-relaxed">
@@ -161,6 +189,57 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
           </div>
         </div>
       </section>
+
+      {/* Frequently Asked Questions */}
+      {allFaqs.length > 0 && (
+        <section className="py-16 px-6 border-t border-navy-800 bg-navy-900/40">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-50 mb-8 text-center">
+              Frequently asked questions
+            </h2>
+            <div className="space-y-4">
+              {category.services.map((service) =>
+                service.faqs && service.faqs.length > 0 ? (
+                  <div key={service.id}>
+                    <h3 className="text-sm font-semibold uppercase tracking-wider text-solar-500 mb-4 mt-8 first:mt-0">
+                      {service.name.en}
+                      {service.priceLabel ? ` · ${service.priceLabel}` : ""}
+                    </h3>
+                    <div className="space-y-3">
+                      {service.faqs.map((faq, idx) => (
+                        <details
+                          key={idx}
+                          className="group p-5 rounded-xl bg-navy-900/60 border border-navy-800 hover:border-navy-700 transition-colors"
+                        >
+                          <summary className="flex items-start justify-between gap-4 cursor-pointer font-semibold text-slate-50 list-none">
+                            <span>{faq.question}</span>
+                            <svg
+                              className="w-5 h-5 flex-shrink-0 text-solar-500 transition-transform group-open:rotate-45"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M12 6v12m6-6H6"
+                              />
+                            </svg>
+                          </summary>
+                          <p className="mt-4 text-slate-400 leading-relaxed">
+                            {faq.answer}
+                          </p>
+                        </details>
+                      ))}
+                    </div>
+                  </div>
+                ) : null
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Navigation */}
       <section className="py-12 px-6 border-t border-navy-800">
