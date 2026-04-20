@@ -71,10 +71,11 @@ export const metadata: Metadata = {
       "Premium B2B digital agency delivering end-to-end solutions for ambitious brands. Web development, mobile apps, branding, UX/UI design, digital marketing, and AI automation.",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Angkor Digital - Premium Digital Agency Cambodia",
+        type: "image/png",
       },
     ],
   },
@@ -83,7 +84,7 @@ export const metadata: Metadata = {
     title: "Angkor Digital | Premium Digital Agency Cambodia",
     description:
       "Premium B2B digital agency delivering end-to-end solutions for ambitious brands.",
-    images: ["/og-image.svg"],
+    images: ["/og-image.png"],
     creator: "@angkordigital",
   },
   robots: {
@@ -100,8 +101,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteUrl,
     languages: {
-      "en-US": `${siteUrl}/en`,
-      "km-KH": `${siteUrl}/km`,
+      "en": siteUrl,
+      "km": siteUrl,
+      "x-default": siteUrl,
     },
   },
   icons: {
@@ -113,41 +115,78 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
 };
 
-// JSON-LD structured data for the organization
+// JSON-LD structured data — use @graph so Organization and WebSite can
+// reference each other via @id. Additional schemas (BreadcrumbList,
+// Service, FAQPage, BlogPosting, LocalBusiness) are attached per-page
+// so they ride the same graph topology.
+const organizationId = `${siteUrl}/#organization`;
+const websiteId = `${siteUrl}/#website`;
+
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Angkor Digital",
-  alternateName: "Angkor Digital Co., Ltd.",
-  url: siteUrl,
-  logo: `${siteUrl}/logo.svg`,
-  description:
-    "Premium B2B digital agency delivering end-to-end solutions for ambitious brands.",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Phnom Penh",
-    addressCountry: "KH",
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer service",
-    email: "hello@angkordigital.co",
-    availableLanguage: ["English", "Khmer"],
-  },
-  sameAs: [
-    "https://www.linkedin.com/company/angkordigital",
-    "https://twitter.com/angkordigital",
-    "https://www.facebook.com/angkordigital",
-  ],
-  foundingDate: "2024",
-  areaServed: ["Cambodia", "Southeast Asia", "Worldwide"],
-  serviceType: [
-    "Web Development",
-    "Mobile App Development",
-    "Brand Identity Design",
-    "UX/UI Design",
-    "Digital Marketing",
-    "AI Automation",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: "Angkor Digital",
+      alternateName: "Angkor Digital Co., Ltd.",
+      url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/logo.svg`,
+      },
+      description:
+        "Premium B2B digital agency delivering end-to-end solutions for ambitious brands.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Phnom Penh",
+        addressCountry: "KH",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        email: "hello@angkordigital.co",
+        availableLanguage: ["English", "Khmer"],
+      },
+      sameAs: [
+        "https://www.linkedin.com/company/angkordigital",
+        "https://twitter.com/angkordigital",
+        "https://www.facebook.com/angkordigital",
+      ],
+      foundingDate: "2024",
+      areaServed: ["Cambodia", "Southeast Asia", "Worldwide"],
+      knowsAbout: [
+        "Web Development",
+        "Next.js",
+        "React",
+        "Mobile App Development",
+        "UX/UI Design",
+        "Brand Identity Design",
+        "Digital Marketing",
+        "SEO",
+        "AI Integration",
+        "Workflow Automation",
+        "E-commerce",
+      ],
+      serviceType: [
+        "Web Development",
+        "Mobile App Development",
+        "Brand Identity Design",
+        "UX/UI Design",
+        "Digital Marketing",
+        "AI Automation",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: siteUrl,
+      name: "Angkor Digital",
+      description:
+        "Premium B2B digital agency delivering end-to-end solutions for ambitious brands. Web development, mobile apps, branding, UX/UI design, digital marketing, and AI automation.",
+      publisher: { "@id": organizationId },
+      inLanguage: ["en", "km"],
+    },
   ],
 };
 
@@ -157,7 +196,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="km" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"

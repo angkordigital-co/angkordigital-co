@@ -1,7 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
+import Breadcrumbs from "@/components/Breadcrumbs";
+
+const siteUrl = "https://angkordigital.co";
 
 export default function TermsOfServicePage() {
   const { t } = useLanguage();
@@ -10,20 +12,13 @@ export default function TermsOfServicePage() {
     <div className="min-h-screen bg-navy-950">
       <section className="pt-32 pb-16 px-6">
         <div className="max-w-4xl mx-auto">
-          {/* Breadcrumb */}
-          <nav className="mb-8">
-            <ol className="flex items-center gap-2 text-sm text-slate-500">
-              <li>
-                <Link href="/" className="hover:text-solar-500 transition-colors">
-                  {t("Home", "ទំព័រដើម")}
-                </Link>
-              </li>
-              <li>/</li>
-              <li className="text-slate-400">
-                {t("Terms of Service", "លក្ខខណ្ឌនៃសេវាកម្ម")}
-              </li>
-            </ol>
-          </nav>
+          <Breadcrumbs
+            className="mb-8 flex items-center gap-2 text-sm text-slate-500"
+            trail={[
+              { name: t("Home", "ទំព័រដើម"), url: `${siteUrl}/` },
+              { name: t("Terms of Service", "លក្ខខណ្ឌនៃសេវាកម្ម"), url: `${siteUrl}/terms` },
+            ]}
+          />
 
           <h1 className="font-display text-4xl md:text-5xl font-bold text-slate-50 mb-6">
             {t("Terms of Service", "លក្ខខណ្ឌនៃសេវាកម្ម")}

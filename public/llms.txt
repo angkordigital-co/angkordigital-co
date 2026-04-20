@@ -1,0 +1,31 @@
+# Angkor Digital
+
+> Premium B2B digital agency based in Phnom Penh, Cambodia. Web development, mobile apps, branding, UX/UI design, digital marketing, and AI automation for Southeast Asian businesses and global clients. Bilingual Khmer / English team.
+
+## About
+- [About Angkor Digital](https://www.angkordigital.co/about): Company mission, founding story, AI-first methodology, values
+- [Services Overview](https://www.angkordigital.co/services): Full catalogue of nine service areas with deliverables per service
+
+## Services
+- [Web Development](https://www.angkordigital.co/services/web-development): Custom website design, e-commerce solutions, web application development, landing pages and microsites
+- [Mobile Development](https://www.angkordigital.co/services/mobile-development): iOS and Android native development, cross-platform React Native and Flutter, progressive web apps
+- [Brand & Identity](https://www.angkordigital.co/services/brand-identity): Logo design, brand guidelines, visual identity systems
+- [UX/UI Design](https://www.angkordigital.co/services/ux-ui-design): User research, wireframing, prototyping, design systems
+- [Social Media Marketing](https://www.angkordigital.co/services/social-media-marketing): Strategy and content for Facebook, Instagram, TikTok, LinkedIn
+- [Digital Marketing](https://www.angkordigital.co/services/digital-marketing): SEO, PPC, content marketing, email marketing
+- [AI & Automation](https://www.angkordigital.co/services/ai-automation): AI integration, workflow automation, chatbot development
+- [Content & Creative](https://www.angkordigital.co/services/content-creative): Copywriting, video production, photography
+- [Consulting & Strategy](https://www.angkordigital.co/services/consulting-strategy): Digital transformation, technology selection, product roadmapping
+
+## Blog
+- [Insights and Articles](https://www.angkordigital.co/blog): Articles on digital trends, AI in web development, Cambodia's digital economy, brand identity, mobile app development
+
+## Legal
+- [Privacy Policy](https://www.angkordigital.co/privacy)
+- [Terms of Service](https://www.angkordigital.co/terms)
+
+## Contact
+- Email: hello@angkordigital.co
+- Location: Phnom Penh, Cambodia
+- Languages: English, Khmer
+- Areas served: Cambodia, Southeast Asia, Worldwide

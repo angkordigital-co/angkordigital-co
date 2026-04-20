@@ -2,6 +2,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { serviceCategories } from "@/data/services";
+import Breadcrumbs from "@/components/Breadcrumbs";
+
+const siteUrl = "https://angkordigital.co";
 
 interface PageProps {
   params: Promise<{ category: string }>;
@@ -45,17 +48,13 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
       {/* Breadcrumb */}
       <div className="pt-28 px-6">
         <div className="max-w-7xl mx-auto">
-          <nav className="flex items-center gap-2 text-sm text-slate-400">
-            <Link href="/" className="hover:text-solar-500 transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <Link href="/services" className="hover:text-solar-500 transition-colors">
-              Services
-            </Link>
-            <span>/</span>
-            <span className="text-slate-200">{category.name.en}</span>
-          </nav>
+          <Breadcrumbs
+            trail={[
+              { name: "Home", url: `${siteUrl}/` },
+              { name: "Services", url: `${siteUrl}/services` },
+              { name: category.name.en, url: `${siteUrl}/services/${category.id}` },
+            ]}
+          />
         </div>
       </div>
 
