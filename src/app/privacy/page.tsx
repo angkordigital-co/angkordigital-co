@@ -120,7 +120,7 @@ export default function PrivacyPolicyPage() {
             </p>
             <p>
               <strong>Email:</strong> hello@angkordigital.co<br />
-              <strong>{t("Address:", "អាសយដ្ឋាន:")}</strong> Phnom Penh, Cambodia
+              <strong>{t("Address:", "អាសយដ្ឋាន:")}</strong> Siem Reap, Cambodia
             </p>
           </div>
         </div>

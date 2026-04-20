@@ -129,8 +129,8 @@ export default function TermsOfServicePage() {
             <h2>{t("11. Governing Law", "១១. ច្បាប់គ្រប់គ្រង")}</h2>
             <p>
               {t(
-                "These terms are governed by the laws of the Kingdom of Cambodia. Any disputes shall be resolved through negotiation in good faith, or if necessary, through arbitration in Phnom Penh.",
-                "លក្ខខណ្ឌទាំងនេះត្រូវបានគ្រប់គ្រងដោយច្បាប់នៃព្រះរាជាណាចក្រកម្ពុជា។ វិវាទណាមួយត្រូវបានដោះស្រាយតាមរយៈការចរចាដោយសុចរិតភាព ឬប្រសិនបើចាំបាច់ តាមរយៈមជ្ឈត្តកម្មនៅភ្នំពេញ។"
+                "These terms are governed by the laws of the Kingdom of Cambodia. Any disputes shall be resolved through negotiation in good faith, or if necessary, through arbitration in Siem Reap.",
+                "លក្ខខណ្ឌទាំងនេះត្រូវបានគ្រប់គ្រងដោយច្បាប់នៃព្រះរាជាណាចក្រកម្ពុជា។ វិវាទណាមួយត្រូវបានដោះស្រាយតាមរយៈការចរចាដោយសុចរិតភាព ឬប្រសិនបើចាំបាច់ តាមរយៈមជ្ឈត្តកម្មនៅសៀមរាប។"
               )}
             </p>
 
@@ -143,7 +143,7 @@ export default function TermsOfServicePage() {
             </p>
             <p>
               <strong>Email:</strong> hello@angkordigital.co<br />
-              <strong>{t("Address:", "អាសយដ្ឋាន:")}</strong> Phnom Penh, Cambodia
+              <strong>{t("Address:", "អាសយដ្ឋាន:")}</strong> Siem Reap, Cambodia
             </p>
           </div>
         </div>

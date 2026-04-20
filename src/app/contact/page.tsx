@@ -85,7 +85,7 @@ export default function ContactPage() {
                   Location
                 </h3>
                 <p className="text-slate-400">
-                  Phnom Penh, Cambodia
+                  Siem Reap, Cambodia
                   <br />
                   <span className="text-sm">Serving clients worldwide</span>
                 </p>

@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
+import { companyStats } from "@/lib/company-stats";
 
 export default function HomePageContent() {
-  const { locale, t } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <div className="min-h-screen bg-navy-950">
@@ -253,14 +254,9 @@ export default function HomePageContent() {
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-50 border-t border-slate-200">
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { value: "4.8k", label: t("Job Completed", "ការងារបានបញ្ចប់") },
-              { value: "12+", label: t("Industry Experience", "បទពិសោធន៍ឧស្សាហកម្ម") },
-              { value: "2.5k+", label: t("World wide Clients", "អតិថិជនទូទាំងពិភពលោក") },
-              { value: "120+", label: t("Won Awards", "រង្វាន់ដែលឈ្នះ") },
-            ].map((stat, index) => (
+            {companyStats.map((stat, index) => (
               <div
-                key={stat.label}
+                key={stat.labelEn}
                 className={`text-center py-4 ${
                   index < 3 ? "md:border-r md:border-slate-200" : ""
                 }`}
@@ -268,7 +264,7 @@ export default function HomePageContent() {
                 <div className="text-4xl sm:text-5xl font-bold text-navy-950 mb-2 font-[family-name:var(--font-display)]">
                   {stat.value}
                 </div>
-                <div className="text-sm text-slate-500">{stat.label}</div>
+                <div className="text-sm text-slate-500">{t(stat.labelEn, stat.labelKm)}</div>
               </div>
             ))}
           </div>
@@ -403,7 +399,7 @@ export default function HomePageContent() {
                   "រចនាគេហទំព័រដ៏ស្រស់ស្អាត និងឆ្លើយតបដែលទាក់ទាញអ្នកទស្សនា និងបំប្លែងពួកគេទៅជាអតិថិជនស្មោះត្រង់។"
                 ),
               },
-            ].map((service, index) => (
+            ].map((service) => (
               <div
                 key={service.title}
                 className="group p-8 bg-white rounded-2xl border border-slate-200 hover:border-solar-500/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
@@ -531,97 +527,6 @@ export default function HomePageContent() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50">
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold text-navy-950 tracking-tight font-[family-name:var(--font-display)]">
-              {t("What Say Happy Clients", "អ្វីដែលអតិថិជនពេញចិត្តនិយាយ")}
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {[
-              {
-                quote: t(
-                  "Working with Angkor Digital transformed our online presence completely. Their attention to detail and strategic approach exceeded our expectations.",
-                  "ការធ្វើការជាមួយ Angkor Digital បានផ្លាស់ប្តូរវត្តមានអនឡាញរបស់យើងទាំងស្រុង។ ការយកចិត្តទុកដាក់របស់ពួកគេចំពោះព័ត៌មានលម្អិត និងវិធីសាស្រ្តជាយុទ្ធសាស្ត្រលើសពីការរំពឹងទុករបស់យើង។"
-                ),
-                name: "Brooklyn Simmons",
-                role: t("Marketing Specialist", "អ្នកជំនាញទីផ្សារ"),
-                rating: 5,
-                avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop&crop=faces",
-              },
-              {
-                quote: t(
-                  "The team at Angkor Digital delivered exceptional results. Their creative solutions and professional service made our project a huge success.",
-                  "ក្រុមការងារនៅ Angkor Digital បានផ្តល់លទ្ធផលពិសេស។ ដំណោះស្រាយច្នៃប្រឌិត និងសេវាកម្មប្រកបដោយវិជ្ជាជីវៈរបស់ពួកគេបានធ្វើឱ្យគម្រោងរបស់យើងជោគជ័យយ៉ាងធំ។"
-                ),
-                name: "Jenny Wilson",
-                role: t("Design Manager", "អ្នកគ្រប់គ្រងការរចនា"),
-                rating: 5,
-                avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=96&h=96&fit=crop&crop=faces",
-              },
-            ].map((testimonial) => (
-              <div
-                key={testimonial.name}
-                className="relative p-8 bg-white rounded-2xl border border-slate-200"
-              >
-                {/* Quote Icon */}
-                <svg
-                  className="absolute top-8 right-8 w-10 h-10 text-slate-200"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                </svg>
-
-                <p className="text-slate-600 leading-relaxed mb-6 pr-12">
-                  {testimonial.quote}
-                </p>
-
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full overflow-hidden relative">
-                      <Image
-                        src={testimonial.avatar}
-                        alt={testimonial.name}
-                        fill
-                        className="object-cover"
-                        sizes="48px"
-                      />
-                    </div>
-                    <div>
-                      <div className="font-semibold text-navy-950">
-                        {testimonial.name}
-                      </div>
-                      <div className="text-sm text-slate-500">
-                        {testimonial.role}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex gap-1">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <svg
-                        key={i}
-                        className={`w-4 h-4 ${
-                          i < testimonial.rating
-                            ? "text-solar-500 fill-solar-500"
-                            : "text-slate-300"
-                        }`}
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                      </svg>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Blog Section */}
       <section className="py-24 px-4 sm:px-6 lg:px-8 bg-navy-950">
         <div className="mx-auto max-w-7xl">
@@ -730,9 +635,12 @@ export default function HomePageContent() {
                   {t("Office", "ការិយាល័យ")}
                 </h4>
                 <p className="text-slate-400 text-sm leading-relaxed">
-                  {t("123, Street 51, Phnom Penh", "១២៣, ផ្លូវ ៥១, ភ្នំពេញ")}
+                  {t(
+                    "109 Venus St., Teaksen Khang Tbong, Kok Chak Sangkat",
+                    "១០៩ វិថីវេនុស, ទឹកសែនខាងត្បូង, សង្កាត់កុកចក"
+                  )}
                   <br />
-                  {t("Cambodia, C.K.T", "កម្ពុជា")}
+                  {t("Siem Reap, Cambodia", "សៀមរាប, កម្ពុជា")}
                 </p>
               </div>
 
@@ -742,7 +650,7 @@ export default function HomePageContent() {
                   {t("Contact", "ទំនាក់ទំនង")}
                 </h4>
                 <p className="text-slate-400 text-sm leading-relaxed">
-                  +855 000 000 000
+                  +855 76 277 5645
                   <br />
                   hello@angkordigital.co
                 </p>

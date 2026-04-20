@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { companyStats } from "@/lib/company-stats";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -31,12 +32,7 @@ const values = [
   },
 ];
 
-const stats = [
-  { value: "50+", label: "Projects Delivered" },
-  { value: "30+", label: "Happy Clients" },
-  { value: "5+", label: "Years Experience" },
-  { value: "100%", label: "Client Satisfaction" },
-];
+const stats = companyStats.map((s) => ({ value: s.value, label: s.labelEn }));
 
 export default function AboutPage() {
   return (
