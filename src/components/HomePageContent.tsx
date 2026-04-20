@@ -726,9 +726,12 @@ export default function HomePageContent() {
                   {t("Office", "ការិយាល័យ")}
                 </h4>
                 <p className="text-slate-400 text-sm leading-relaxed">
-                  {t("123, Street 51, Phnom Penh", "១២៣, ផ្លូវ ៥១, ភ្នំពេញ")}
+                  {t(
+                    "109 Venus St., Teaksen Khang Tbong, Kok Chak Sangkat",
+                    "១០៩ វិថីវេនុស, ទឹកសែនខាងត្បូង, សង្កាត់កុកចក"
+                  )}
                   <br />
-                  {t("Cambodia, C.K.T", "កម្ពុជា")}
+                  {t("Siem Reap, Cambodia", "សៀមរាប, កម្ពុជា")}
                 </p>
               </div>
 
@@ -738,7 +741,7 @@ export default function HomePageContent() {
                   {t("Contact", "ទំនាក់ទំនង")}
                 </h4>
                 <p className="text-slate-400 text-sm leading-relaxed">
-                  +855 000 000 000
+                  +855 76 277 5645
                   <br />
                   hello@angkordigital.co
                 </p>

@@ -1,6 +1,6 @@
 # Angkor Digital
 
-> Premium B2B digital agency based in Phnom Penh, Cambodia. Web development, mobile apps, branding, UX/UI design, digital marketing, and AI automation for Southeast Asian businesses and global clients. Bilingual Khmer / English team.
+> Premium B2B digital agency based in Siem Reap, Cambodia. Web development, mobile apps, branding, UX/UI design, digital marketing, and AI automation for Southeast Asian businesses and global clients. Bilingual Khmer / English team.
 
 ## About
 - [About Angkor Digital](https://www.angkordigital.co/about): Company mission, founding story, AI-first methodology, values
@@ -26,6 +26,6 @@
 
 ## Contact
 - Email: hello@angkordigital.co
-- Location: Phnom Penh, Cambodia
+- Location: 109 Venus St., Teaksen Khang Tbong, Kok Chak Sangkat, Siem Reap, Cambodia
 - Languages: English, Khmer
 - Areas served: Cambodia, Southeast Asia, Worldwide
