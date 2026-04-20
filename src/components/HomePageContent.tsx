@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
+import { companyStats } from "@/lib/company-stats";
 
 export default function HomePageContent() {
   const { locale, t } = useLanguage();
@@ -253,14 +254,9 @@ export default function HomePageContent() {
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-50 border-t border-slate-200">
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { value: "4.8k", label: t("Job Completed", "ការងារបានបញ្ចប់") },
-              { value: "12+", label: t("Industry Experience", "បទពិសោធន៍ឧស្សាហកម្ម") },
-              { value: "2.5k+", label: t("World wide Clients", "អតិថិជនទូទាំងពិភពលោក") },
-              { value: "120+", label: t("Won Awards", "រង្វាន់ដែលឈ្នះ") },
-            ].map((stat, index) => (
+            {companyStats.map((stat, index) => (
               <div
-                key={stat.label}
+                key={stat.labelEn}
                 className={`text-center py-4 ${
                   index < 3 ? "md:border-r md:border-slate-200" : ""
                 }`}
@@ -268,7 +264,7 @@ export default function HomePageContent() {
                 <div className="text-4xl sm:text-5xl font-bold text-navy-950 mb-2 font-[family-name:var(--font-display)]">
                   {stat.value}
                 </div>
-                <div className="text-sm text-slate-500">{stat.label}</div>
+                <div className="text-sm text-slate-500">{t(stat.labelEn, stat.labelKm)}</div>
               </div>
             ))}
           </div>
