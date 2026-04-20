@@ -3,9 +3,9 @@ import Link from "next/link";
 import { serviceCategories } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "Our Services",
+  title: "GEO Audits + Full-Service Digital",
   description:
-    "Explore our comprehensive digital services: web development, mobile apps, branding, UX/UI design, digital marketing, AI automation, and more.",
+    "GEO audits and implementation are our primary offering. We also deliver web development, mobile apps, branding, UX/UI design, digital marketing, AI automation, and more. Siem Reap, Cambodia.",
 };
 
 // Service category icons
@@ -28,12 +28,85 @@ export default function ServicesPage() {
       <section className="pt-32 pb-16 px-6">
         <div className="max-w-7xl mx-auto text-center">
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-slate-50 mb-6">
-            Our Services
+            GEO audits first. Full-service everything else.
           </h1>
           <p className="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto">
-            Comprehensive digital solutions to transform your business. From
-            web development to AI automation, we deliver excellence at every
-            stage.
+            Generative Engine Optimization is our primary practice — we measure
+            how visible brands are to AI systems, and we fix the gaps. We also
+            deliver end-to-end digital: web, mobile, brand, UX, marketing, and
+            AI automation.
+          </p>
+        </div>
+      </section>
+
+      {/* Primary offering banner */}
+      <section className="pb-12 px-6">
+        <div className="max-w-4xl mx-auto">
+          {(() => {
+            const geo = serviceCategories.find(
+              (c) => c.id === "geo-audit-and-implementation"
+            );
+            if (!geo) return null;
+            return (
+              <Link
+                href={`/services/${geo.id}`}
+                className="block p-8 md:p-10 rounded-3xl bg-gradient-to-br from-solar-500/20 via-navy-900 to-navy-900 border border-solar-500/40 hover:border-solar-500 transition-all duration-300 group"
+              >
+                <div className="flex items-start gap-4 mb-4">
+                  <span className="inline-flex items-center px-3 py-1 text-xs font-semibold uppercase tracking-wider text-navy-950 bg-solar-500 rounded-full">
+                    Primary offering
+                  </span>
+                </div>
+                <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-50 mb-3 group-hover:text-solar-400 transition-colors">
+                  {geo.name.en}
+                </h2>
+                <p className="text-slate-300 text-lg leading-relaxed mb-4">
+                  Free 2-3 minute automated audit, $97 comprehensive report,
+                  and end-to-end implementation retainers so AI systems can
+                  discover and cite your brand.
+                </p>
+                <ul className="flex flex-wrap gap-2 mb-6">
+                  {geo.services.map((s) => (
+                    <li
+                      key={s.id}
+                      className="text-xs px-3 py-1.5 rounded-full bg-navy-800 border border-navy-700 text-slate-300"
+                    >
+                      {s.name.en}
+                      {s.priceLabel ? ` · ${s.priceLabel}` : ""}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex items-center text-solar-500 font-semibold">
+                  <span>Start with a free audit</span>
+                  <svg
+                    className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M17 8l4 4m0 0l-4 4m4-4H3"
+                    />
+                  </svg>
+                </div>
+              </Link>
+            );
+          })()}
+        </div>
+      </section>
+
+      {/* Full-service delivery header */}
+      <section className="pb-4 px-6">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="font-display text-2xl font-bold text-slate-50 mb-2">
+            Full-service delivery
+          </h2>
+          <p className="text-slate-400">
+            We also build websites, apps, brands, and marketing programmes
+            end-to-end — informed by GEO from day one.
           </p>
         </div>
       </section>
@@ -42,7 +115,9 @@ export default function ServicesPage() {
       <section className="pb-24 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {serviceCategories.map((category) => (
+            {serviceCategories
+              .filter((c) => c.id !== "geo-audit-and-implementation")
+              .map((category) => (
               <Link
                 key={category.id}
                 href={`/services/${category.id}`}
@@ -145,17 +220,17 @@ export default function ServicesPage() {
       <section className="py-16 px-6 bg-navy-900/50 border-t border-navy-800">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="font-display text-3xl font-bold text-slate-50 mb-4">
-            Not sure which service you need?
+            Start with a free GEO audit
           </h2>
           <p className="text-slate-400 mb-8">
-            Let&apos;s discuss your project and find the perfect solution for
-            your business goals.
+            Three fields, three minutes, a 0&ndash;100 score and ranked quick
+            wins. No credit card. The natural first step for every engagement.
           </p>
           <Link
-            href="/contact"
+            href="/geo-audit"
             className="inline-flex items-center gap-2 px-8 py-4 bg-solar-500 hover:bg-solar-400 text-navy-950 font-semibold rounded-lg transition-all duration-300 hover:shadow-glow"
           >
-            Get a Free Consultation
+            Get your free GEO audit
             <svg
               className="w-5 h-5"
               fill="none"

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { companyStats } from "@/lib/company-stats";
 
@@ -51,7 +52,7 @@ export default function HomePageContent() {
               <div className="mb-6 ml-4 lg:ml-20">
                 <div className="inline-block transform -rotate-12 border-2 border-slate-400/50 px-6 py-2 rounded-lg">
                   <span className="text-slate-50 text-sm font-medium tracking-wider">
-                    {t("World Class", "ជាថ្នាក់ពិភពលោក")}
+                    {t("GEO Agency · Siem Reap", "ទីភ្នាក់ងារ GEO · សៀមរាប")}
                   </span>
                   {/* Spark decoration */}
                   <svg className="absolute -top-3 -right-2 w-4 h-4 text-slate-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -62,9 +63,9 @@ export default function HomePageContent() {
 
               {/* Main Headline */}
               <div className="relative">
-                <h1 className="text-6xl sm:text-7xl lg:text-[120px] font-bold tracking-tight leading-[0.9] font-[family-name:var(--font-display)]">
+                <h1 className="text-5xl sm:text-6xl lg:text-[108px] font-bold tracking-tight leading-[0.95] font-[family-name:var(--font-display)]">
                   <span className="text-slate-50 relative">
-                    {t("Digital", "ឌីជីថល")}
+                    {t("Get cited", "ត្រូវបាន")}
                     {/* Dashed curved line decoration */}
                     <svg className="absolute -top-8 -right-12 w-32 h-32 hidden lg:block" viewBox="0 0 120 120" fill="none">
                       <path
@@ -77,7 +78,9 @@ export default function HomePageContent() {
                     </svg>
                   </span>
                   <br />
-                  <span className="text-slate-50">{t("Agency", "ទីភ្នាក់ងារ")}</span>
+                  <span className="text-slate-50">
+                    {t("by AI.", "ដកស្រង់ដោយ AI។")}
+                  </span>
                 </h1>
 
                 {/* Right side hero image with dashed circle */}
@@ -134,24 +137,30 @@ export default function HomePageContent() {
               </div>
 
               {/* Description */}
-              <p className="text-lg sm:text-xl text-slate-400 max-w-md leading-relaxed mt-8">
+              <p className="text-lg sm:text-xl text-slate-400 max-w-lg leading-relaxed mt-8">
                 {t(
-                  "Full-service design support that growing B2B companies need. World leading agency.",
-                  "ការគាំទ្រផ្នែករចនាសេវាកម្មពេញលេញដែលក្រុមហ៊ុន B2B កំពុងរីកចម្រើនត្រូវការ។ ទីភ្នាក់ងារឈានមុខគេលើពិភពលោក។"
+                  "Generative Engine Optimization (GEO) audits and implementation for brands that want to be found by ChatGPT, Claude, Perplexity, and Gemini — not just Google. We also deliver full-service web, brand, and UX work.",
+                  "ការពិនិត្យ និងអនុវត្ត GEO សម្រាប់ម៉ាកដែលចង់ឱ្យ ChatGPT, Claude, Perplexity និង Gemini ដឹង — មិនមែនគ្រាន់តែ Google។ យើងក៏ផ្តល់សេវាកម្មគេហទំព័រ និងការរចនាម៉ាកពេញលេញផងដែរ។"
                 )}
               </p>
 
-              {/* CTA Button */}
-              <div className="mt-8">
-                <a
-                  href="#projects"
-                  className="inline-flex items-center gap-3 px-8 py-4 text-base font-semibold text-navy-950 bg-solar-500 rounded-full hover:bg-solar-400 hover:shadow-glow hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+              {/* CTA Buttons */}
+              <div className="mt-8 flex flex-col sm:flex-row gap-3 max-w-lg">
+                <Link
+                  href="/geo-audit"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 text-base font-semibold text-navy-950 bg-solar-500 rounded-full hover:bg-solar-400 hover:shadow-glow hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
                 >
-                  {t("Our Projects", "គម្រោងរបស់យើង")}
+                  {t("Get your free GEO audit", "ទទួលការពិនិត្យ GEO ឥតគិតថ្លៃ")}
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17L17 7M17 7H7M17 7V17" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
-                </a>
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 text-base font-semibold text-slate-50 bg-navy-800/80 hover:bg-navy-800 border border-navy-700 rounded-full transition-all duration-300"
+                >
+                  {t("See all services", "មើលសេវាកម្មទាំងអស់")}
+                </Link>
               </div>
 
               {/* Bottom left secondary image */}

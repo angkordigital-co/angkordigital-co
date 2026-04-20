@@ -210,12 +210,12 @@ export default function Navigation({
             </div>
 
             {/* CTA Button */}
-            <a
-              href="/contact"
+            <Link
+              href="/geo-audit"
               className="px-4 py-2 text-sm font-semibold text-navy-950 bg-solar-500 rounded-full hover:bg-solar-400 hover:shadow-glow transition-all duration-150"
             >
-              {locale === "km" ? "ចាប់ផ្តើម" : "Get Started"}
-            </a>
+              {locale === "km" ? "ការពិនិត្យ GEO ឥតគិតថ្លៃ" : "Free GEO Audit"}
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -351,12 +351,13 @@ export default function Navigation({
             </a>
 
             <div className="px-4 pt-2">
-              <a
-                href="/contact"
+              <Link
+                href="/geo-audit"
+                onClick={() => setIsMenuOpen(false)}
                 className="block w-full px-4 py-2 text-sm font-semibold text-center text-navy-950 bg-solar-500 rounded-full hover:bg-solar-400"
               >
-                {locale === "km" ? "ចាប់ផ្តើម" : "Get Started"}
-              </a>
+                {locale === "km" ? "ការពិនិត្យ GEO ឥតគិតថ្លៃ" : "Free GEO Audit"}
+              </Link>
             </div>
           </div>
         </div>
