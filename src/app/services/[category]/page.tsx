@@ -43,8 +43,37 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
   const prevCategory = currentIndex > 0 ? serviceCategories[currentIndex - 1] : null;
   const nextCategory = currentIndex < serviceCategories.length - 1 ? serviceCategories[currentIndex + 1] : null;
 
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${siteUrl}/services/${category.id}#service`,
+    name: category.name.en,
+    serviceType: category.name.en,
+    provider: { "@id": `${siteUrl}/#organization` },
+    areaServed: ["Cambodia", "Southeast Asia", "Worldwide"],
+    description: `Professional ${category.name.en.toLowerCase()} services from Angkor Digital — ${category.services.map((s) => s.name.en).join(", ")}.`,
+    url: `${siteUrl}/services/${category.id}`,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${category.name.en} offerings`,
+      itemListElement: category.services.map((s, idx) => ({
+        "@type": "Offer",
+        position: idx + 1,
+        itemOffered: {
+          "@type": "Service",
+          name: s.name.en,
+          description: s.description,
+        },
+      })),
+    },
+  };
+
   return (
     <div className="min-h-screen bg-navy-950">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       {/* Breadcrumb */}
       <div className="pt-28 px-6">
         <div className="max-w-7xl mx-auto">

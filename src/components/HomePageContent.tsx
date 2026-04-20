@@ -5,7 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { companyStats } from "@/lib/company-stats";
 
 export default function HomePageContent() {
-  const { locale, t } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <div className="min-h-screen bg-navy-950">
@@ -399,7 +399,7 @@ export default function HomePageContent() {
                   "រចនាគេហទំព័រដ៏ស្រស់ស្អាត និងឆ្លើយតបដែលទាក់ទាញអ្នកទស្សនា និងបំប្លែងពួកគេទៅជាអតិថិជនស្មោះត្រង់។"
                 ),
               },
-            ].map((service, index) => (
+            ].map((service) => (
               <div
                 key={service.title}
                 className="group p-8 bg-white rounded-2xl border border-slate-200 hover:border-solar-500/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
